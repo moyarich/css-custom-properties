@@ -1,48 +1,27 @@
 {
-  "name": "@moyarich/css-custom-properties",
-  "version": "0.1.0",
-  "description": "Runtime-neutral CSS custom property resolution utilities.",
-  "type": "module",
-  "license": "MIT",
-  "private": false,
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    }
-  },
-  "files": [
-    "dist"
+  "name": "css-custom-properties-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
-    "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test tests/*.test.mjs",
-    "check": "npm run typecheck && npm test",
-    "prepare": "npm run build"
+    "dev": "npm run build:lib && npm run dev --workspace @moyarich/css-custom-properties-playground",
+    "build:lib": "npm run build --workspace @moyarich/css-custom-properties",
+    "build:playground": "npm run build:lib && npm run build --workspace @moyarich/css-custom-properties-playground",
+    "build": "npm run build:playground",
+    "typecheck": "npm run build:lib && npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace @moyarich/css-custom-properties",
+    "check": "npm run typecheck && npm test && npm run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "engines": {
-    "node": ">=24"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/moyarich/css-custom-properties.git"
+    "node": ">=24.11.0"
   },
   "devDependencies": {
-    "typescript": "^5.9.2",
-    "tsup": "^8.5.0"
-  }
+    "prettier": "^3.9.8"
+  },
+  "license": "MIT"
 }
