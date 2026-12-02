@@ -52,5 +52,8 @@
   "homepage": "https://moyarich.github.io/css-custom-properties/",
   "bugs": {
     "url": "https://github.com/moyarich/css-custom-properties/issues"
+  },
+  "dependencies": {
+    "postcss": "^8.5.6"
   }
 }
