@@ -1,7 +1,17 @@
 # @moyarich/css-custom-properties
 
-Editor-independent CSS custom property resolution utilities for JavaScript and TypeScript.
+Resolve CSS custom properties from known values in JavaScript and TypeScript, without an editor or DOM dependency.
 
-The library is intended to share variable substitution and source-aware resolution between CSS tooling projects without depending on an editor, DOM, color parser or shorthand transformer.
+```ts
+import { resolveCustomProperties } from "@moyarich/css-custom-properties";
 
-Initial development is in progress.
+resolveCustomProperties("var(--primary)", {
+  "--primary": "var(--blue)",
+  "--blue": "#2563eb",
+});
+// "#2563eb"
+```
+
+The initial API supports nested references, fallback values, case-sensitive names, comment-aware reference discovery, and declaration-map collection and merging. It does not yet discover declarations from stylesheets or compute selector specificity, inheritance or the cascade. The caller supplies known values.
+
+The package is under initial development and has not been published.
