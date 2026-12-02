@@ -14,7 +14,9 @@ function Pages() {
         <strong>CSS Custom Properties</strong>
         <nav aria-label="Documentation">
           {routes.map((page) => (
-            <NavLink key={page.path} to={page.path}>{page.title}</NavLink>
+            <NavLink key={page.path} to={page.path}>
+              {page.title}
+            </NavLink>
           ))}
         </nav>
       </aside>
@@ -32,7 +34,9 @@ function Pages() {
 export function App() {
   return (
     <MDXProvider components={{ a: DocumentationLink, ResolverDemo }}>
-      <HashRouter><Pages /></HashRouter>
+      <HashRouter>
+        <Pages />
+      </HashRouter>
     </MDXProvider>
   );
 }

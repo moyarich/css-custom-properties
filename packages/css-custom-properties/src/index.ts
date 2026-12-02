@@ -265,5 +265,11 @@ export function resolveCustomProperties(
   );
 }
 
-export { extractCustomPropertyDeclarations, indexCustomPropertyDeclarations } from "./stylesheet";
-export type { CustomPropertyDeclaration, CustomPropertyIndex } from "./stylesheet";
+export {
+  extractCustomPropertyDeclarations,
+  indexCustomPropertyDeclarations,
+} from "./stylesheet";
+export type {
+  CustomPropertyDeclaration,
+  CustomPropertyIndex,
+} from "./stylesheet";

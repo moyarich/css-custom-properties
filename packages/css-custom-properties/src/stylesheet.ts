@@ -15,7 +15,9 @@ export interface CustomPropertyDeclaration {
 /** Discover custom property declarations without evaluating selectors or conditions.
  * Invalid CSS throws a PostCSS syntax error. @property descriptors are not declarations.
  */
-export function extractCustomPropertyDeclarations(css: string): CustomPropertyDeclaration[] {
+export function extractCustomPropertyDeclarations(
+  css: string,
+): CustomPropertyDeclaration[] {
   const declarations: CustomPropertyDeclaration[] = [];
   postcss.parse(css).walkDecls((decl) => {
     if (!decl.prop.startsWith("--")) return;
@@ -24,10 +26,19 @@ export function extractCustomPropertyDeclarations(css: string): CustomPropertyDe
     let parent = decl.parent;
     while (parent && parent.type !== "root" && parent.type !== "document") {
       if (parent.type === "atrule") {
-        if (parent.name.toLowerCase() === "property" || /(?:^|-)keyframes$/i.test(parent.name)) return;
-        atRules.unshift(`@${parent.name}${parent.params ? " " + parent.params : ""}`);
+        if (
+          parent.name.toLowerCase() === "property" ||
+          /(?:^|-)keyframes$/i.test(parent.name)
+        )
+          return;
+        atRules.unshift(
+          `@${parent.name}${parent.params ? " " + parent.params : ""}`,
+        );
       } else if (parent.type === "rule") {
-        selector = selector === null ? parent.selector : `${parent.selector} { ${selector} }`;
+        selector =
+          selector === null
+            ? parent.selector
+            : `${parent.selector} { ${selector} }`;
       }
       parent = parent.parent;
     }

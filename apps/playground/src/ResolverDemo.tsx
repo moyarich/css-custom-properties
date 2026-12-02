@@ -3,32 +3,70 @@ import { resolveCustomProperties } from "@moyarich/css-custom-properties";
 
 export function ResolverDemo() {
   const [expression, setExpression] = useState("var(--primary, blue)");
-  const [values, setValues] = useState(JSON.stringify({
-    "--primary": "var(--brand)",
-    "--brand": "#2563eb",
-  }, null, 2));
+  const [values, setValues] = useState(
+    JSON.stringify(
+      {
+        "--primary": "var(--brand)",
+        "--brand": "#2563eb",
+      },
+      null,
+      2,
+    ),
+  );
   const [allowFallbackForMissing, setAllowFallbackForMissing] = useState(true);
   let result: string | null = null;
   let error = "";
   try {
     const parsed: unknown = JSON.parse(values);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
-        Object.values(parsed).some((value) => typeof value !== "string")) {
-      throw new Error("Enter a JSON object of custom property names and string values.");
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed) ||
+      Object.values(parsed).some((value) => typeof value !== "string")
+    ) {
+      throw new Error(
+        "Enter a JSON object of custom property names and string values.",
+      );
     }
-    result = resolveCustomProperties(expression, parsed as Record<string, string>, {
-      allowFallbackForMissing,
-    });
+    result = resolveCustomProperties(
+      expression,
+      parsed as Record<string, string>,
+      {
+        allowFallbackForMissing,
+      },
+    );
   } catch (cause) {
     error = cause instanceof Error ? cause.message : String(cause);
   }
   return (
     <section className="demo" aria-label="Custom property resolver">
-      <label>Expression<input value={expression} onChange={(event) => setExpression(event.target.value)} /></label>
-      <label>Custom properties<textarea rows={7} value={values} onChange={(event) => setValues(event.target.value)} /></label>
-      <label className="option"><input type="checkbox" checked={allowFallbackForMissing} onChange={(event) => setAllowFallbackForMissing(event.target.checked)} /> Allow missing-property fallbacks</label>
+      <label>
+        Expression
+        <input
+          value={expression}
+          onChange={(event) => setExpression(event.target.value)}
+        />
+      </label>
+      <label>
+        Custom properties
+        <textarea
+          rows={7}
+          value={values}
+          onChange={(event) => setValues(event.target.value)}
+        />
+      </label>
+      <label className="option">
+        <input
+          type="checkbox"
+          checked={allowFallbackForMissing}
+          onChange={(event) => setAllowFallbackForMissing(event.target.checked)}
+        />{" "}
+        Allow missing-property fallbacks
+      </label>
       <strong>Result</strong>
-      <output aria-live="polite">{error || (result === null ? "Unresolved" : result)}</output>
+      <output aria-live="polite">
+        {error || (result === null ? "Unresolved" : result)}
+      </output>
     </section>
   );
 }
