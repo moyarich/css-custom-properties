@@ -1,0 +1,21 @@
+---
+title: Getting started
+---
+
+# CSS Custom Properties
+
+Resolve CSS variable expressions from known values, independently of the browser or editor.
+
+```ts
+import { resolveCustomProperties } from "@moyarich/css-custom-properties";
+
+resolveCustomProperties("var(--primary)", {
+  "--primary": "var(--brand)",
+  "--brand": "#2563eb",
+});
+// "#2563eb"
+```
+
+Try the [interactive resolver](/docs/playground) to experiment with nested variables and fallbacks.
+
+This initial API works with supplied property maps; it does not yet calculate the CSS cascade.
