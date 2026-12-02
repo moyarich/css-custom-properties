@@ -10,6 +10,7 @@ import registry from "./registry.config.js";
 
 const root = import.meta.dirname;
 const discovery = createContentDiscovery(registry, root);
+const compileMdx = mdx(createMdxOptions({}));
 
 export default defineConfig(({ command }) => ({
   root,
@@ -20,7 +21,19 @@ export default defineConfig(({ command }) => ({
   resolve: { dedupe: ["react", "react-dom", "@mdx-js/react"] },
   plugins: [
     mdxRegistryPlugin({ discovery, registry, root }),
-    mdx(createMdxOptions({})),
+    {
+      ...compileMdx,
+      enforce: "pre",
+      async transform(code, id) {
+        if (id.split("?")[1]?.split("&").includes("raw")) return;
+        const result = await compileMdx.transform.call(this, code, id);
+        if (!result) return;
+        const map = result.map;
+        if (map && typeof map === "object" && "sections" in map)
+          throw new Error(`Unexpected indexed MDX source map: ${id}`);
+        return { code: result.code, map };
+      },
+    },
     react({ include: /\.(?:js|jsx|md|mdx|ts|tsx)$/ }),
   ],
 }));

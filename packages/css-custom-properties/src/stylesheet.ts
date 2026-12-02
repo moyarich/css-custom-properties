@@ -24,7 +24,7 @@ export function extractCustomPropertyDeclarations(
     const atRules: string[] = [];
     let selector: string | null = null;
     let parent = decl.parent;
-    while (parent && parent.type !== "root" && parent.type !== "document") {
+    while (parent && parent.type !== "root") {
       if (parent.type === "atrule") {
         if (
           parent.name.toLowerCase() === "property" ||

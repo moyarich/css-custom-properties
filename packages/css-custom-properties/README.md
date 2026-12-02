@@ -12,6 +12,24 @@ resolveCustomProperties("var(--primary)", {
 // "#2563eb"
 ```
 
-The initial API supports nested references, fallback values, case-sensitive names, comment-aware reference discovery, and declaration-map collection and merging. It does not yet discover declarations from stylesheets or compute selector specificity, inheritance or the cascade. The caller supplies known values.
+The initial API supports nested references, fallback values, case-sensitive names, comment-aware reference discovery, and declaration-map collection and merging. It also discovers custom property declarations in stylesheets.
 
 The package is under initial development and has not been published.
+
+## Discover declarations in CSS
+
+```ts
+import {
+  extractCustomPropertyDeclarations,
+  indexCustomPropertyDeclarations,
+} from "@moyarich/css-custom-properties";
+
+const declarations = extractCustomPropertyDeclarations(
+  ":root { --brand: red; } .card { --brand: blue; --gap: 8px; }",
+);
+const { values, conflicts } = indexCustomPropertyDeclarations(declarations);
+// values: { "--gap": "8px" }
+// conflicts: ["--brand"]
+```
+
+Each declaration includes its selector, enclosing at-rules, importance and source offset. The index omits conflicting values instead of selecting a winner. It does not evaluate selector specificity, inheritance, media conditions or cascade layers. Use a known computed property map when those distinctions matter.

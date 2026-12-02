@@ -2,6 +2,7 @@
   "name": "@moyarich/css-custom-properties",
   "version": "0.1.0",
   "description": "Runtime-neutral CSS custom property resolution utilities.",
+  "keywords": ["css", "custom-properties", "css-variables", "postcss", "css-parser"],
   "type": "module",
   "license": "MIT",
   "private": false,

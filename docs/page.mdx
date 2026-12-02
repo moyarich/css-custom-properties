@@ -19,3 +19,21 @@ resolveCustomProperties("var(--primary)", {
 Try the [interactive resolver](/docs/playground) to experiment with nested variables and fallbacks.
 
 This initial API works with supplied property maps; it does not yet calculate the CSS cascade.
+
+## Discover declarations in CSS
+
+```ts
+import {
+  extractCustomPropertyDeclarations,
+  indexCustomPropertyDeclarations,
+} from "@moyarich/css-custom-properties";
+
+const declarations = extractCustomPropertyDeclarations(
+  ":root { --brand: red; } .card { --brand: blue; --gap: 8px; }",
+);
+const { values, conflicts } = indexCustomPropertyDeclarations(declarations);
+// values: { "--gap": "8px" }
+// conflicts: ["--brand"]
+```
+
+Each declaration includes its selector, enclosing at-rules, importance and source offset. The index omits conflicting values instead of selecting a winner. It does not evaluate selector specificity, inheritance, media conditions or cascade layers. Use a known computed property map when those distinctions matter.
