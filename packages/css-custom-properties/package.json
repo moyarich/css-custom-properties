@@ -21,16 +21,19 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --clean && node -e \"require('node:fs').copyFileSync('dist/index.d.ts', 'dist/index.d.cts')\"",
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "prepack": "npm run build"
   },
   "engines": {
-    "node": ">=24.11.0"
+    "node": ">=24"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -44,5 +47,10 @@
   "devDependencies": {
     "typescript": "^5.9.2",
     "tsup": "^8.5.0"
+  },
+  "author": "Moya Richards",
+  "homepage": "https://moyarich.github.io/css-custom-properties/",
+  "bugs": {
+    "url": "https://github.com/moyarich/css-custom-properties/issues"
   }
 }
