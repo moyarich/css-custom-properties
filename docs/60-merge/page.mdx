@@ -1,0 +1,39 @@
+---
+title: Merge property maps
+description: Apply explicit layered theme overrides.
+---
+
+# Merge property maps
+
+Use `mergeCustomProperties(...maps)` to combine one or more custom property maps. Later maps overwrite earlier values for the same name. Undefined maps and ordinary CSS properties are ignored.
+
+Use this when the application already knows the precedence of its defaults, theme overrides, and component overrides.
+
+:::preview-code-editor[Merge theme layers]{showOutput=true direction="vertical"}
+
+```ts filename="merge.ts"
+import {
+  mergeCustomProperties,
+  resolveCustomProperties,
+} from "@moyarich/css-custom-properties";
+
+const defaults = { "--brand": "blue", "--gap": "8px" };
+const darkTheme = { "--brand": "skyblue" };
+const component = { "--gap": "12px" };
+
+const properties = mergeCustomProperties(
+  defaults,
+  darkTheme,
+  undefined,
+  component,
+);
+
+console.log(properties);
+console.log(
+  resolveCustomProperties("var(--gap) solid var(--brand)", properties),
+);
+```
+
+:::
+
+This is explicit JavaScript precedence, not CSS selector specificity or the CSS cascade. The original maps are not modified.

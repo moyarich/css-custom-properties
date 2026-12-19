@@ -1,0 +1,37 @@
+---
+title: Extract stylesheet declarations
+description: Inspect custom property declarations in CSS and preserve source context.
+---
+
+# Extract stylesheet declarations
+
+Use `extractCustomPropertyDeclarations(css)` to parse a stylesheet and return declarations in source order. It includes the following metadata on every result:
+
+| Field       | Meaning                                       |
+| ----------- | --------------------------------------------- |
+| `name`      | Custom property name                          |
+| `value`     | Declaration value                             |
+| `important` | Whether the declaration uses `!important`     |
+| `selector`  | Enclosing selector, or `null`                 |
+| `atRules`   | Enclosing at-rule labels, from outer to inner |
+| `offset`    | Zero-based UTF-16 offset in the CSS string    |
+
+:::preview-code-editor[Inspect stylesheet declarations]{showOutput=true direction="vertical"}
+
+```ts filename="extract.ts"
+import { extractCustomPropertyDeclarations } from "@moyarich/css-custom-properties";
+
+const css = `
+:root { --brand: blue; }
+@media (min-width: 600px) {
+  .card { --gap: 16px !important; }
+}
+`;
+
+const declarations = extractCustomPropertyDeclarations(css);
+console.log(declarations);
+```
+
+:::
+
+Invalid CSS throws a PostCSS syntax error. Declarations inside keyframes and descriptors inside `@property` are excluded. The extractor records conditions and selectors but does not evaluate them.

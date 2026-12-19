@@ -1,50 +1,58 @@
 ---
 title: Getting started
+description: Resolve CSS variables, inspect stylesheets, and work with custom property maps.
 ---
 
 # CSS Custom Properties
 
-Resolve CSS variable expressions from known values, independently of the browser or editor.
+A JavaScript and TypeScript library for working with CSS custom properties outside the browser. Use it in theme tooling, CSS transforms, design-token pipelines, or any code that needs to substitute `var(--name)` references using known values.
 
-Edit the examples and select **Run** to inspect the output.
+## Installation
 
-:::preview-code-editor[Resolve nested properties]{showOutput=true direction="vertical"}
+Install the package from your configured package registry:
 
-```ts filename="resolve.ts"
+```sh
+npm install @moyarich/css-custom-properties
+```
+
+If installing from GitHub Packages, configure the scope and authentication in your project's npm settings. See [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
+
+## Your first resolution
+
+Pass a CSS value and a map of custom property names to string values. The function returns the substituted string or `null` when it cannot resolve a reference.
+
+Edit the code and select **Run** to try it.
+
+:::preview-code-editor[Resolve a theme color]{showOutput=true direction="vertical"}
+
+```ts filename="getting-started.ts"
 import { resolveCustomProperties } from "@moyarich/css-custom-properties";
 
-const result = resolveCustomProperties("var(--primary)", {
-  "--primary": "var(--brand)",
+const theme = {
   "--brand": "#2563eb",
-});
+  "--primary": "var(--brand)",
+};
 
-console.log(result);
+console.log(resolveCustomProperties("var(--primary)", theme));
+console.log(resolveCustomProperties("1px solid var(--primary)", theme));
 ```
 
 :::
 
-Try the [interactive resolver](/docs/playground) to experiment with nested variables and fallbacks.
+## Choose the right function
 
-The API works with supplied property maps; it does not calculate the CSS cascade.
+| Function                            | Use it to                                                      |
+| ----------------------------------- | -------------------------------------------------------------- |
+| `resolveCustomProperties`           | Replace variable references in a CSS expression                |
+| `isCustomProperty`                  | Recognize names beginning with `--`                            |
+| `hasCustomPropertyReference`        | Find variable references in a CSS value                        |
+| `collectCustomProperties`           | Filter a declaration map to custom properties                  |
+| `mergeCustomProperties`             | Combine maps with explicit override order                      |
+| `extractCustomPropertyDeclarations` | Discover declarations and their source context in CSS          |
+| `indexCustomPropertyDeclarations`   | Build a map of unambiguous values from discovered declarations |
 
-## Discover declarations in CSS
+Use the navigation to explore each operation with runnable examples, or open the resolver playground to experiment without editing TypeScript.
 
-:::preview-code-editor[Discover and index declarations]{showOutput=true direction="vertical"}
+## What this library does not do
 
-```ts filename="declarations.ts"
-import {
-  extractCustomPropertyDeclarations,
-  indexCustomPropertyDeclarations,
-} from "@moyarich/css-custom-properties";
-
-const declarations = extractCustomPropertyDeclarations(
-  ":root { --brand: red; } .card { --brand: blue; --gap: 8px; }",
-);
-const { values, conflicts } = indexCustomPropertyDeclarations(declarations);
-console.log("Values:", values);
-console.log("Conflicts:", conflicts);
-```
-
-:::
-
-Each declaration includes its selector, enclosing at-rules, importance and source offset. The index omits conflicting values instead of selecting a winner. It does not evaluate selector specificity, inheritance, media conditions or cascade layers. Use a known computed property map when those distinctions matter.
+It does not calculate selector specificity, inheritance, media queries, cascade layers, or computed styles. It substitutes values from the map you provide. When working with actual DOM elements, obtain the effective values from the browser before resolving them here.

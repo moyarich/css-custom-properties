@@ -1,34 +1,34 @@
 ---
 title: Resolver playground
+description: Experiment with CSS expressions, property maps and missing-variable fallbacks.
 ---
 
 # Resolver playground
 
-Edit the expression and custom property map to see the resolved value.
+Enter a CSS expression and a JSON object of known custom property values. Change a value, add another variable, or toggle whether missing variables may use their fallbacks.
 
 <ResolverDemo />
 
-An unresolved expression returns `null`. Missing-property fallbacks can be disabled when the supplied map may be incomplete.
+## Try these inputs
 
-## Run the resolver API
+- `var(--primary)` resolves a nested reference in the default map.
+- `var(--missing, orange)` resolves to orange when missing-property fallbacks are enabled.
+- `calc(var(--gap, 8px) * 2)` substitutes the variable without evaluating the CSS math.
+- A reference to an unknown property without a usable fallback is unresolved.
 
-Edit the expression, property map or options, then select **Run**.
+The runnable example below demonstrates the same options through the package API.
 
-:::preview-code-editor[Explore fallback behavior]{showOutput=true direction="vertical"}
+:::preview-code-editor[Try missing-variable fallbacks]{showOutput=true direction="vertical"}
 
-```ts filename="fallbacks.ts"
+```ts filename="playground.ts"
 import { resolveCustomProperties } from "@moyarich/css-custom-properties";
 
-const expression = "var(--primary, blue)";
-const properties = {
-  "--primary": "var(--brand)",
-  "--brand": "#2563eb",
-};
+const expression = "var(--missing, blue)";
+const properties = { "--brand": "#2563eb" };
 
 console.log(resolveCustomProperties(expression, properties));
-console.log(resolveCustomProperties("var(--missing, blue)", properties));
 console.log(
-  resolveCustomProperties("var(--missing, blue)", properties, {
+  resolveCustomProperties(expression, properties, {
     allowFallbackForMissing: false,
   }),
 );

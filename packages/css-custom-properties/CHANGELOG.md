@@ -10,3 +10,5 @@ Initial release.
 - Discover custom property declarations in stylesheets with selector, at-rule, importance and source-offset context.
 - Index unambiguous values and report conflicts without evaluating the CSS cascade.
 - Provide runnable TypeScript examples and an interactive resolver in the documentation playground.
+- Document every public function with runnable examples, including fallback behavior, map composition, stylesheet analysis, and a complete resolution workflow.
+- Link each documentation page to its own MDX source using MoyaForge's EditPageLink.

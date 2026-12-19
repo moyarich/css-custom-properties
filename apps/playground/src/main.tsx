@@ -4,6 +4,7 @@ import { App } from "./App";
 import { configureReactWorkers } from "@moyarich/moyaforge-monaco/workers/configureReactWorkers";
 import libraryTypes from "../../../packages/css-custom-properties/dist/index.d.ts?raw";
 import "@moyarich/moyaforge-ui/components/PreviewCodeEditor/styles.css";
+import "@moyarich/moyaforge-ui/components/EditPageLink/styles.css";
 import "@moyarich/moyaforge-monaco/styles.css";
 import "./styles.css";
 
