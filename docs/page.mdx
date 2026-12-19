@@ -6,23 +6,32 @@ title: Getting started
 
 Resolve CSS variable expressions from known values, independently of the browser or editor.
 
-```ts
+Edit the examples and select **Run** to inspect the output.
+
+:::preview-code-editor[Resolve nested properties]{showOutput=true direction="vertical"}
+
+```ts filename="resolve.ts"
 import { resolveCustomProperties } from "@moyarich/css-custom-properties";
 
-resolveCustomProperties("var(--primary)", {
+const result = resolveCustomProperties("var(--primary)", {
   "--primary": "var(--brand)",
   "--brand": "#2563eb",
 });
-// "#2563eb"
+
+console.log(result);
 ```
+
+:::
 
 Try the [interactive resolver](/docs/playground) to experiment with nested variables and fallbacks.
 
-This initial API works with supplied property maps; it does not yet calculate the CSS cascade.
+The API works with supplied property maps; it does not calculate the CSS cascade.
 
 ## Discover declarations in CSS
 
-```ts
+:::preview-code-editor[Discover and index declarations]{showOutput=true direction="vertical"}
+
+```ts filename="declarations.ts"
 import {
   extractCustomPropertyDeclarations,
   indexCustomPropertyDeclarations,
@@ -32,8 +41,10 @@ const declarations = extractCustomPropertyDeclarations(
   ":root { --brand: red; } .card { --brand: blue; --gap: 8px; }",
 );
 const { values, conflicts } = indexCustomPropertyDeclarations(declarations);
-// values: { "--gap": "8px" }
-// conflicts: ["--brand"]
+console.log("Values:", values);
+console.log("Conflicts:", conflicts);
 ```
+
+:::
 
 Each declaration includes its selector, enclosing at-rules, importance and source offset. The index omits conflicting values instead of selecting a winner. It does not evaluate selector specificity, inheritance, media conditions or cascade layers. Use a known computed property map when those distinctions matter.

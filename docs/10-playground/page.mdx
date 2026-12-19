@@ -9,3 +9,29 @@ Edit the expression and custom property map to see the resolved value.
 <ResolverDemo />
 
 An unresolved expression returns `null`. Missing-property fallbacks can be disabled when the supplied map may be incomplete.
+
+## Run the resolver API
+
+Edit the expression, property map or options, then select **Run**.
+
+:::preview-code-editor[Explore fallback behavior]{showOutput=true direction="vertical"}
+
+```ts filename="fallbacks.ts"
+import { resolveCustomProperties } from "@moyarich/css-custom-properties";
+
+const expression = "var(--primary, blue)";
+const properties = {
+  "--primary": "var(--brand)",
+  "--brand": "#2563eb",
+};
+
+console.log(resolveCustomProperties(expression, properties));
+console.log(resolveCustomProperties("var(--missing, blue)", properties));
+console.log(
+  resolveCustomProperties("var(--missing, blue)", properties, {
+    allowFallbackForMissing: false,
+  }),
+);
+```
+
+:::

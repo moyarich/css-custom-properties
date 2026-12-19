@@ -3,6 +3,9 @@ import { RegistryRoutes } from "@moyarich/moyaforge/registry-routes";
 import { DocumentationLink } from "@moyarich/moyaforge/headless";
 import { MDXProvider } from "@mdx-js/react";
 import { routes } from "virtual:moyaforge-mdx/metadata";
+import { PreviewCodeEditor } from "@moyarich/moyaforge-ui/components/PreviewCodeEditor";
+import { RuntimeProvider } from "@moyarich/moyaforge-ui/components/RuntimeProvider";
+import { exampleRuntime } from "./exampleRuntime";
 import { ResolverDemo } from "./ResolverDemo";
 
 function Pages() {
@@ -33,10 +36,14 @@ function Pages() {
 
 export function App() {
   return (
-    <MDXProvider components={{ a: DocumentationLink, ResolverDemo }}>
-      <HashRouter>
-        <Pages />
-      </HashRouter>
-    </MDXProvider>
+    <RuntimeProvider runtimes={[exampleRuntime]}>
+      <MDXProvider
+        components={{ a: DocumentationLink, ResolverDemo, PreviewCodeEditor }}
+      >
+        <HashRouter>
+          <Pages />
+        </HashRouter>
+      </MDXProvider>
+    </RuntimeProvider>
   );
 }
