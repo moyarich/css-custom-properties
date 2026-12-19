@@ -1,0 +1,29 @@
+---
+title: Collect custom properties
+description: Filter CSS declaration objects into a custom-property map.
+---
+
+# Collect custom properties
+
+Use `collectCustomProperties(declarations)` when you have an object of CSS declaration names and string values. Ordinary CSS declarations are excluded; retained names and values are trimmed.
+
+This is useful for separating reusable tokens from styles in theme objects or CSS tooling.
+
+:::preview-code-editor[Extract tokens from a declaration object]{showOutput=true direction="vertical"}
+
+```ts filename="collect.ts"
+import { collectCustomProperties } from "@moyarich/css-custom-properties";
+
+const declarations = {
+  color: "var(--brand)",
+  " --brand ": " #2563eb ",
+  "--gap": " 12px ",
+  padding: "var(--gap)",
+};
+
+console.log(collectCustomProperties(declarations));
+```
+
+:::
+
+The input is not modified. Collection does not resolve references; it only builds the map.

@@ -1,0 +1,38 @@
+---
+title: Resolve CSS values
+description: Resolve nested references and substitute several variables in one CSS expression.
+---
+
+# Resolve CSS values
+
+Use `resolveCustomProperties(value, customProperties, options?)` when you already know the values of the CSS variables.
+
+The map is a `CustomPropertyMap` (a read-only record of string names and string values). Resolution supports nested references, multiple references in one expression, and case-sensitive names.
+
+:::preview-code-editor[Substitute values]{showOutput=true direction="vertical"}
+
+```ts filename="resolve.ts"
+import { resolveCustomProperties } from "@moyarich/css-custom-properties";
+
+const properties = {
+  "--brand": "#2563eb",
+  "--color": "var(--brand)",
+  "--gap": "8px",
+  "--Gap": "16px",
+};
+
+console.log(resolveCustomProperties("var(--color)", properties));
+console.log(
+  resolveCustomProperties("var(--gap) solid var(--color)", properties),
+);
+console.log(resolveCustomProperties("calc(var(--Gap) * 2)", properties));
+console.log(resolveCustomProperties("var(--unknown)", properties));
+```
+
+:::
+
+## Return value
+
+The result is a string or `null`. If a reference cannot be resolved, the entire expression returns `null`, not a partially substituted string.
+
+The resolver preserves surrounding CSS syntax. It does not evaluate `calc()`, validate CSS property values, normalize colors, or convert units.

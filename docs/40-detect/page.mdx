@@ -1,0 +1,27 @@
+---
+title: Detect custom properties
+description: Recognize property names and find real variable references.
+---
+
+# Detect custom properties
+
+Use `isCustomProperty(property)` to recognize a property name starting with `--` after trimming whitespace. It is a lightweight check, not a full CSS identifier validator.
+
+Use `hasCustomPropertyReference(value)` to detect a `var(` reference before performing resolution. The scanner ignores references inside quoted strings and comments.
+
+:::preview-code-editor[Detect names and references]{showOutput=true direction="vertical"}
+
+```ts filename="detect.ts"
+import {
+  isCustomProperty,
+  hasCustomPropertyReference,
+} from "@moyarich/css-custom-properties";
+
+console.log(isCustomProperty("--brand"));
+console.log(isCustomProperty(" color "));
+console.log(hasCustomPropertyReference("1px solid var(--brand)"));
+console.log(hasCustomPropertyReference('"var(--brand)"'));
+console.log(hasCustomPropertyReference("red /* var(--brand) */"));
+```
+
+:::

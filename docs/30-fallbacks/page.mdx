@@ -1,0 +1,47 @@
+---
+title: Fallbacks and cycles
+description: Understand missing values, nested fallbacks, recursion limits, and conservative resolution.
+---
+
+# Fallbacks and cycles
+
+A CSS variable can include a fallback: `var(--name, fallback)`. Fallbacks can themselves contain variable references.
+
+By default, a missing property may use its fallback. Turn off `allowFallbackForMissing` when processing a stylesheet whose cascade is not fully known.
+
+| Option                    | Default | Behavior                                                    |
+| ------------------------- | ------- | ----------------------------------------------------------- |
+| `allowFallbackForMissing` | `true`  | Allow a fallback for a name absent from the map             |
+| `maxDepth`                | `64`    | Limit recursive resolution to avoid excessively deep chains |
+
+:::preview-code-editor[Compare resolution behavior]{showOutput=true direction="vertical"}
+
+```ts filename="fallbacks.ts"
+import { resolveCustomProperties } from "@moyarich/css-custom-properties";
+
+const properties = {
+  "--brand": "royalblue",
+  "--a": "var(--b)",
+  "--b": "var(--a)",
+  "--keyword": "initial",
+};
+
+console.log(
+  resolveCustomProperties("var(--missing, var(--brand))", properties),
+);
+console.log(
+  resolveCustomProperties("var(--missing, red)", properties, {
+    allowFallbackForMissing: false,
+  }),
+);
+console.log(resolveCustomProperties("var(--a)", properties));
+console.log(resolveCustomProperties("var(--a, orange)", properties));
+console.log(resolveCustomProperties("var(--keyword, green)", properties));
+console.log(
+  resolveCustomProperties("var(--brand)", properties, { maxDepth: 0 }),
+);
+```
+
+:::
+
+A cycle without a usable fallback returns `null`. CSS-wide keyword values such as `initial` and `inherit` are not substituted as literal values by this resolver; a usable fallback can be selected instead. Conservative mode does not calculate whether the browser would supply a value.
