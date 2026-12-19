@@ -10,6 +10,11 @@ test("every registered documentation page has a runnable example with expected o
     optimizeDeps: { noDiscovery: true, include: [] },
   });
   try {
+    // SSR alone does not exercise Vite's client import analysis of watched inputs.
+    const clientModule = await server.transformRequest(
+      "virtual:css-custom-properties-example-module",
+    );
+    assert.ok(clientModule?.code);
     const { routes } = await server.ssrLoadModule(
       "virtual:moyaforge-mdx/metadata",
     );

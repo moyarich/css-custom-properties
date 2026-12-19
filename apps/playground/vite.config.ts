@@ -1,6 +1,7 @@
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
 import { build } from "esbuild";
 import { monacoReactTypesPlugin } from "@moyarich/moyaforge-monaco/vite/monacoReactTypesPlugin";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import mdx from "@mdx-js/rollup";
@@ -47,7 +48,10 @@ function exampleModule(): Plugin {
         metafile: true,
       });
       for (const input of Object.keys(result.metafile.inputs)) {
-        this.addWatchFile(resolve(root, input));
+        // esbuild's browser mappings include synthetic inputs such as
+        // "(disabled):.../postcss/lib/terminal-highlight". Only watch real files.
+        const file = resolve(root, input);
+        if (existsSync(file)) this.addWatchFile(file);
       }
       return `export default ${JSON.stringify(result.outputFiles[0].text)};`;
     },
