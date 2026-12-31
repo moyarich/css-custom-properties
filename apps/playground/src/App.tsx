@@ -6,28 +6,91 @@ import type { CSSProperties } from "react";
 import { routes, headings } from "virtual:moyaforge-mdx/metadata";
 import { DocOutline, DocOutlineShell } from "./components/ui/DocOutline/index.js";
 import { DocumentationSite } from "./components/ui/Layout/DocumentationSite/index.js";
-import { PreviewCodeEditor as CodeEditor, type PreviewCodeEditorProps } from "./components/ui/PreviewCodeEditor/index.js";
+import {
+  PreviewCodeEditor as CodeEditor,
+  type PreviewCodeEditorProps,
+  type PreviewExecutionOutputProps,
+} from "./components/ui/PreviewCodeEditor/index.js";
 import { RuntimeProvider } from "./components/ui/RuntimeProvider/index.js";
 import { exampleRuntime } from "./exampleRuntime";
 import { PropertyDemo } from "./PropertyDemo";
 import { ResolverDemo } from "./ResolverDemo";
 
+function formatExampleValue(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (value === undefined) return "undefined";
+  try {
+    return JSON.stringify(value, null, 2) ?? String(value);
+  } catch {
+    return String(value);
+  }
+}
+
+function ExampleResults({ state }: PreviewExecutionOutputProps<string[]>) {
+  return (
+    <div className="mf-docs-example-results" aria-live="polite">
+      {state.status === "running" ? (
+        <p>Running the example…</p>
+      ) : state.status === "error" ? (
+        <p role="alert">Example failed: {String(state.error)}</p>
+      ) : state.status === "success" ? (
+        state.output.length ? (
+          <div className="mf-docs-example-result-lines">
+            {state.output.map((line, index) => (
+              <code key={index}>{line}</code>
+            ))}
+          </div>
+        ) : (
+          <p>The example completed without output.</p>
+        )
+      ) : (
+        <p>Results will appear here when the example runs.</p>
+      )}
+    </div>
+  );
+}
+
 function PreviewCodeEditor(props: PreviewCodeEditorProps) {
   // Fit the initial source without making every short example occupy a tall frame.
-  // Very long programs remain scrollable within Monaco rather than filling the page.
+  // Long programs retain Monaco's native scrolling instead of filling the page.
   const lines = props.files.reduce(
-    (max, file) => Math.max(max, file.value.split(/\\r\\n|\\r|\\n/).length),
+    (max, file) => Math.max(max, file.value.split(/\r\n|\r|\n/).length),
     0,
   );
   const editorHeight = Math.min(780, Math.max(260, lines * 21 + 90));
+
   return (
     <div
       className="mf-docs-runnable-example"
       style={{
-        "--mf-docs-example-editor-height": `${editorHeight}px`,
+        "--mf-docs-example-editor-height": editorHeight + "px",
       } as CSSProperties}
     >
-      <CodeEditor {...props} autoRun resizable={false} />
+      <CodeEditor
+        title={props.title}
+        files={props.files}
+        usageSource={props.usageSource}
+        usageFileName={props.usageFileName}
+        direction="vertical"
+        showOutput
+        outputLabel="Results"
+        autoRun
+        resizable={false}
+        runSource={async (files, signal) => {
+          const file = files.find((item) => !item.readOnly);
+          if (!file) throw new Error("No editable example file.");
+          const output: string[] = [];
+          await exampleRuntime.run({
+            file,
+            signal,
+            emit: (event) => {
+              output.push(event.data.map(formatExampleValue).join(" "));
+            },
+          });
+          return output;
+        }}
+        renderOutput={(state) => <ExampleResults {...state} />}
+      />
     </div>
   );
 }
