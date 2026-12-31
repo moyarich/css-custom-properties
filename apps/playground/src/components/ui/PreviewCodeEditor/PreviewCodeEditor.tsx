@@ -113,6 +113,8 @@ interface PreviewCodeEditorBaseProps {
   outputLabel?: string;
   /** Execute the initial example when mounted. */
   autoRun?: boolean;
+  /** Receives the current editable files after initial mount, edits, and resets. */
+  onFilesChange?: (files: readonly MonacoFile[]) => void;
   showOutput?: boolean;
   onOutputChange?: (visible: boolean) => void;
   showBreadcrumbs?: boolean;
@@ -177,6 +179,7 @@ export function PreviewCodeEditor<T = unknown>({
   renderBreadcrumbs,
   outputLabel = renderOutput ? "Output" : "Console",
   autoRun = false,
+  onFilesChange,
   showOutput,
   onOutputChange,
 }: PreviewCodeEditorProps<T>) {
@@ -209,6 +212,7 @@ export function PreviewCodeEditor<T = unknown>({
   const [currentFiles, setCurrentFiles] = useState(() =>
     files.map((file) => ({ ...file })),
   );
+  useEffect(() => onFilesChange?.(currentFiles), [currentFiles, onFilesChange]);
   const [execution, setExecution] = useState<PreviewExecutionState<T>>({
     status: "idle",
   });
