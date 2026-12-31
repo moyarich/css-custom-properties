@@ -1,4 +1,8 @@
-import { defineConfig, searchForWorkspaceRoot } from "vite";
+import { defineConfig, searchForWorkspaceRoot, type Plugin } from "vite";
+import { build } from "esbuild";
+import { monacoReactTypesPlugin } from "@moyarich/moyaforge-monaco/vite/monacoReactTypesPlugin";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import mdx from "@mdx-js/rollup";
 import {
@@ -10,7 +14,49 @@ import registry from "./registry.config.js";
 
 const root = import.meta.dirname;
 const discovery = createContentDiscovery(registry, root);
-const compileMdx = mdx(createMdxOptions({}));
+const compileMdx = mdx(
+  createMdxOptions({
+    componentMappings: {
+      "preview-code-editor": {
+        component: "PreviewCodeEditor",
+        titleProp: "title",
+        editableCode: true,
+      },
+    },
+  }),
+);
+
+function exampleModule(): Plugin {
+  const id = "virtual:css-custom-properties-example-module";
+  return {
+    name: "css-custom-properties-example-module",
+    resolveId(source) {
+      if (source === id) return "\0" + id;
+    },
+    async load(source) {
+      if (source !== "\0" + id) return;
+      const result = await build({
+        absWorkingDir: root,
+        entryPoints: [
+          resolve(root, "../../packages/css-custom-properties/src/index.ts"),
+        ],
+        bundle: true,
+        platform: "browser",
+        format: "esm",
+        target: "es2022",
+        write: false,
+        metafile: true,
+      });
+      for (const input of Object.keys(result.metafile.inputs)) {
+        // esbuild's browser mappings include synthetic inputs such as
+        // "(disabled):.../postcss/lib/terminal-highlight". Only watch real files.
+        const file = resolve(root, input);
+        if (existsSync(file)) this.addWatchFile(file);
+      }
+      return `export default ${JSON.stringify(result.outputFiles[0].text)};`;
+    },
+  };
+}
 
 export default defineConfig(({ command }) => ({
   root,
@@ -20,6 +66,8 @@ export default defineConfig(({ command }) => ({
   server: { fs: { allow: [searchForWorkspaceRoot(root)] } },
   resolve: { dedupe: ["react", "react-dom", "@mdx-js/react"] },
   plugins: [
+    exampleModule(),
+    monacoReactTypesPlugin(root),
     mdxRegistryPlugin({ discovery, registry, root }),
     {
       ...compileMdx,

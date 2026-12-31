@@ -3,6 +3,10 @@ import { RegistryRoutes } from "@moyarich/moyaforge/registry-routes";
 import { DocumentationLink } from "@moyarich/moyaforge/headless";
 import { MDXProvider } from "@mdx-js/react";
 import { routes } from "virtual:moyaforge-mdx/metadata";
+import { EditPageLink } from "@moyarich/moyaforge-ui/components/EditPageLink";
+import { PreviewCodeEditor } from "@moyarich/moyaforge-ui/components/PreviewCodeEditor";
+import { RuntimeProvider } from "@moyarich/moyaforge-ui/components/RuntimeProvider";
+import { exampleRuntime } from "./exampleRuntime";
 import { ResolverDemo } from "./ResolverDemo";
 
 function Pages() {
@@ -14,7 +18,7 @@ function Pages() {
         <strong>CSS Custom Properties</strong>
         <nav aria-label="Documentation">
           {routes.map((page) => (
-            <NavLink key={page.path} to={page.path}>
+            <NavLink key={page.path} to={page.path} end>
               {page.title}
             </NavLink>
           ))}
@@ -24,7 +28,16 @@ function Pages() {
         <RegistryRoutes
           fallback={<p>Loading documentation…</p>}
           notFound={<h1>Page not found</h1>}
-          renderPage={(_page, content) => content}
+          renderPage={(page, content) => (
+            <>
+              {content}
+              <EditPageLink
+                repository="moyarich/css-custom-properties"
+                path={`docs/${page.file}`}
+                label="Edit this page on GitHub"
+              />
+            </>
+          )}
         />
       </main>
     </div>
@@ -33,10 +46,14 @@ function Pages() {
 
 export function App() {
   return (
-    <MDXProvider components={{ a: DocumentationLink, ResolverDemo }}>
-      <HashRouter>
-        <Pages />
-      </HashRouter>
-    </MDXProvider>
+    <RuntimeProvider runtimes={[exampleRuntime]}>
+      <MDXProvider
+        components={{ a: DocumentationLink, ResolverDemo, PreviewCodeEditor }}
+      >
+        <HashRouter>
+          <Pages />
+        </HashRouter>
+      </MDXProvider>
+    </RuntimeProvider>
   );
 }

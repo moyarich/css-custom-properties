@@ -12,7 +12,7 @@
     "build:playground": "npm run build:lib && npm run build --workspace @moyarich/css-custom-properties-playground",
     "build": "npm run build:playground",
     "typecheck": "npm run build:lib && npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspace @moyarich/css-custom-properties",
+    "test": "npm run test --workspaces --if-present",
     "check": "npm run typecheck && npm test && npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

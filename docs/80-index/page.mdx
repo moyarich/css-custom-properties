@@ -1,0 +1,37 @@
+---
+title: Index stylesheet values
+description: Separate agreeing declarations from conflicting values.
+---
+
+# Index stylesheet values
+
+Use `indexCustomPropertyDeclarations(declarations)` after extracting a stylesheet. It returns a `CustomPropertyIndex` containing:
+
+- `values`: names for which every discovered declaration has the same value.
+- `conflicts`: names with differing values, in the order conflicts are discovered.
+
+Conflicted names are omitted from the value map rather than arbitrarily selecting a declaration.
+
+:::preview-code-editor[Identify ambiguous tokens]{showOutput=true direction="vertical"}
+
+```ts filename="index.ts"
+import {
+  extractCustomPropertyDeclarations,
+  indexCustomPropertyDeclarations,
+} from "@moyarich/css-custom-properties";
+
+const css = `
+:root { --brand: blue; --gap: 8px; }
+.card { --brand: red; --gap: 8px; }
+`;
+
+const index = indexCustomPropertyDeclarations(
+  extractCustomPropertyDeclarations(css),
+);
+console.log(index.values);
+console.log(index.conflicts);
+```
+
+:::
+
+Even if values agree, the index does not prove that a declaration applies to a particular element. It is a document-wide summary, not computed style.
