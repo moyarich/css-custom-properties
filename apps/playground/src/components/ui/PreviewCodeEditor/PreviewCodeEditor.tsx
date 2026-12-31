@@ -327,6 +327,17 @@ export function PreviewCodeEditor<T = unknown>({
         file.value === initialFiles[index]?.value,
     );
   // Monaco reads the overflow node only during construction.
+  // Monaco can deep-clone options during updates. Keep React's circular
+  // DOM metadata off the element passed to the editor.
+  const overlayContainer = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const container = overlayContainer.current!;
+    const node = container.ownerDocument.createElement("div");
+    node.className = "mf-preview-code-editor-overlay-host";
+    container.appendChild(node);
+    setOverlayHost(node);
+    return () => node.remove();
+  }, []);
   const host = options?.overflowWidgetsDomNode ?? overlayHost;
   const editor = host && (
     <MonacoEditorPanel
@@ -440,10 +451,7 @@ export function PreviewCodeEditor<T = unknown>({
         setExpanded(false);
       }}
     >
-      <div
-        ref={setOverlayHost}
-        className="mf-preview-code-editor-overlay-host"
-      />
+      <div ref={overlayContainer} style={{ display: "contents" }} />
       <Preview
         title={title}
         view={explicit ? "preview" : layout}

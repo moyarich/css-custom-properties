@@ -64,6 +64,8 @@ export default defineConfig(({ command }) => ({
     process.env.VITE_BASE_PATH ||
     (command === "build" ? "/css-custom-properties/" : "/"),
   server: { fs: { allow: [searchForWorkspaceRoot(root)] } },
+  // Keep the editor and worker setup on the same Monaco loader instance.
+  optimizeDeps: { include: ["@monaco-editor/react"] },
   resolve: { dedupe: ["react", "react-dom", "@mdx-js/react"] },
   plugins: [
     exampleModule(),
