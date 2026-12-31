@@ -207,8 +207,32 @@ body {
   flex-wrap: wrap;
   min-inline-size: 0;
 }
-/* The source and output share one vertical workspace. Give source sufficient
-   initial room; both panes retain internal scrolling when resized. */
-.mf-article .mf-preview-code-editor-workspace > .mf-resizable-group-vertical > .mf-resizable-panel:first-child {
-  min-block-size: 0;
+/* Results use an uncluttered, readable panel instead of console addons. */
+.mf-docs-example-results {
+  min-width: 0;
+  padding: 0.75rem;
+  color: var(--_mf-text, inherit);
+}
+.mf-docs-example-results p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.mf-docs-example-results [role="alert"] {
+  color: light-dark(#b91c1c, #fca5a5);
+}
+.mf-docs-example-result-lines {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.mf-docs-example-result-lines > code {
+  display: block;
+  min-width: 0;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--_mf-soft, light-dark(#f4f4f5, #27272a));
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
 }
