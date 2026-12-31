@@ -43,9 +43,3 @@ for (const value of [
 :::
 
 Only supply an override when the consuming application knows it is appropriate. For runtime CSS, the browser may have inherited values or other declarations that this stylesheet index cannot see.
-
-## Interactive example
-
-Edit the stylesheet to inspect extraction, indexing, the explicit royalblue brand override, and conservative substitution of the three expressions above. Unresolved expressions are retained.
-
-<PropertyDemo operation="workflow" initialInput={":root { --brand: blue; --gap: 8px; }\n.card { --brand: red; }"} />
