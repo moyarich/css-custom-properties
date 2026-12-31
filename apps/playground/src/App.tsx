@@ -12,7 +12,7 @@ import { PropertyDemo } from "./PropertyDemo";
 import { ResolverDemo } from "./ResolverDemo";
 
 function PreviewCodeEditor(props: PreviewCodeEditorProps) {
-  return <CodeEditor {...props} autoRun />;
+  return <CodeEditor {...props} autoRun resizable={false} />;
 }
 
 async function searchPages(query: string) {
