@@ -5,11 +5,15 @@ import { MDXProvider } from "@mdx-js/react";
 import { routes, headings } from "virtual:moyaforge-mdx/metadata";
 import { DocOutline, DocOutlineShell } from "./components/ui/DocOutline/index.js";
 import { DocumentationSite } from "./components/ui/Layout/DocumentationSite/index.js";
-import { PreviewCodeEditor } from "./components/ui/PreviewCodeEditor/index.js";
+import { PreviewCodeEditor as CodeEditor, type PreviewCodeEditorProps } from "./components/ui/PreviewCodeEditor/index.js";
 import { RuntimeProvider } from "./components/ui/RuntimeProvider/index.js";
 import { exampleRuntime } from "./exampleRuntime";
 import { PropertyDemo } from "./PropertyDemo";
 import { ResolverDemo } from "./ResolverDemo";
+
+function PreviewCodeEditor(props: PreviewCodeEditorProps) {
+  return <CodeEditor {...props} autoRun />;
+}
 
 async function searchPages(query: string) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
