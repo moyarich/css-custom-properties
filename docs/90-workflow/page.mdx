@@ -27,7 +27,7 @@ const { values, conflicts } = indexCustomPropertyDeclarations(
 );
 const known = mergeCustomProperties(values, { "--brand": "royalblue" });
 
-console.log("Conflicts:", conflicts);
+console.log("Ambiguous declarations:", conflicts.join(", ") || "none");
 for (const value of [
   "var(--gap)",
   "1px solid var(--brand)",
@@ -36,7 +36,7 @@ for (const value of [
   const resolved = resolveCustomProperties(value, known, {
     allowFallbackForMissing: false,
   });
-  console.log(resolved ?? value);
+  console.log(`${value} → ${resolved ?? value}${resolved === null ? " (kept unchanged)" : ""}`);
 }
 ```
 
