@@ -1,12 +1,15 @@
 import { useState } from "react";
 import {
+  isCustomProperty,
+  hasCustomPropertyReference,
+  resolveCustomProperties,
   collectCustomProperties,
   mergeCustomProperties,
   extractCustomPropertyDeclarations,
   indexCustomPropertyDeclarations,
 } from "@moyarich/css-custom-properties";
 
-type Operation = "collect" | "merge" | "extract" | "index";
+type Operation = "collect" | "merge" | "extract" | "index" | "detect" | "workflow";
 
 function parseMap(value: unknown): Record<string, string> {
   if (
@@ -28,12 +31,40 @@ export function PropertyDemo({
   initialInput: string;
 }) {
   const [input, setInput] = useState(initialInput);
-  const isCss = operation === "extract" || operation === "index";
+  const isCss = operation === "extract" || operation === "index" || operation === "workflow";
   let output = "";
   let error = false;
   try {
     let result: unknown;
     switch (operation) {
+      case "detect":
+        result = input.split("\n").map((value) => ({
+          value,
+          isCustomProperty: isCustomProperty(value),
+          hasCustomPropertyReference: hasCustomPropertyReference(value),
+        }));
+        break;
+      case "workflow": {
+        const declarations = extractCustomPropertyDeclarations(input);
+        const index = indexCustomPropertyDeclarations(declarations);
+        const properties = mergeCustomProperties(index.values, {
+          "--brand": "royalblue",
+        });
+        result = {
+          declarations,
+          index,
+          properties,
+          expressions: ["var(--gap)", "1px solid var(--brand)", "var(--missing, red)"].map(
+            (expression) => ({
+              expression,
+              result: resolveCustomProperties(expression, properties, {
+                allowFallbackForMissing: false,
+              }) ?? expression,
+            }),
+          ),
+        };
+        break;
+      }
       case "collect":
         result = collectCustomProperties(parseMap(JSON.parse(input)));
         break;
@@ -62,7 +93,7 @@ export function PropertyDemo({
       <div className="demo-inputs">
         <h2>Input</h2>
         <label>
-          {isCss ? "Stylesheet" : operation === "merge" ? "JSON maps" : "JSON declarations"}
+          {isCss ? "Stylesheet" : operation === "detect" ? "Names or values (one per line)" : operation === "merge" ? "JSON maps" : "JSON declarations"}
           <textarea
             rows={9}
             value={input}
