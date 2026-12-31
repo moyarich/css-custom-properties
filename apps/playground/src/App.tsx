@@ -2,6 +2,7 @@ import { HashRouter, Navigate, useLocation, useNavigate } from "react-router-dom
 import { RegistryRoutes } from "@moyarich/moyaforge/registry-routes";
 import { DocumentationLink } from "@moyarich/moyaforge/headless";
 import { MDXProvider } from "@mdx-js/react";
+import type { CSSProperties } from "react";
 import { routes, headings } from "virtual:moyaforge-mdx/metadata";
 import { DocOutline, DocOutlineShell } from "./components/ui/DocOutline/index.js";
 import { DocumentationSite } from "./components/ui/Layout/DocumentationSite/index.js";
@@ -12,7 +13,23 @@ import { PropertyDemo } from "./PropertyDemo";
 import { ResolverDemo } from "./ResolverDemo";
 
 function PreviewCodeEditor(props: PreviewCodeEditorProps) {
-  return <CodeEditor {...props} autoRun resizable={false} />;
+  // Fit the initial source without making every short example occupy a tall frame.
+  // Very long programs remain scrollable within Monaco rather than filling the page.
+  const lines = props.files.reduce(
+    (max, file) => Math.max(max, file.value.split(/\\r\\n|\\r|\\n/).length),
+    0,
+  );
+  const editorHeight = Math.min(780, Math.max(260, lines * 21 + 90));
+  return (
+    <div
+      className="mf-docs-runnable-example"
+      style={{
+        "--mf-docs-example-editor-height": `${editorHeight}px`,
+      } as CSSProperties}
+    >
+      <CodeEditor {...props} autoRun resizable={false} />
+    </div>
+  );
 }
 
 async function searchPages(query: string) {
