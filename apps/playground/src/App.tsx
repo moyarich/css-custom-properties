@@ -3,10 +3,10 @@ import { RegistryRoutes } from "@moyarich/moyaforge/registry-routes";
 import { DocumentationLink } from "@moyarich/moyaforge/headless";
 import { MDXProvider } from "@mdx-js/react";
 import { routes, headings } from "virtual:moyaforge-mdx/metadata";
-import { DocOutline, DocOutlineShell } from "@moyarich/moyaforge-ui/components/DocOutline";
-import { DocumentationSite } from "@moyarich/moyaforge-ui/components/Layout/DocumentationSite";
-import { PreviewCodeEditor } from "@moyarich/moyaforge-ui/components/PreviewCodeEditor";
-import { RuntimeProvider } from "@moyarich/moyaforge-ui/components/RuntimeProvider";
+import { DocOutline, DocOutlineShell } from "./components/ui/DocOutline/index.js";
+import { DocumentationSite } from "./components/ui/Layout/DocumentationSite/index.js";
+import { PreviewCodeEditor } from "./components/ui/PreviewCodeEditor/index.js";
+import { RuntimeProvider } from "./components/ui/RuntimeProvider/index.js";
 import { exampleRuntime } from "./exampleRuntime";
 import { PropertyDemo } from "./PropertyDemo";
 import { ResolverDemo } from "./ResolverDemo";
@@ -70,7 +70,12 @@ export function App() {
   return (
     <RuntimeProvider runtimes={[exampleRuntime]}>
       <MDXProvider
-        components={{ a: DocumentationLink, ResolverDemo, PropertyDemo, PreviewCodeEditor }}
+        components={{
+          a: DocumentationLink,
+          ResolverDemo,
+          PropertyDemo,
+          PreviewCodeEditor,
+        }}
       >
         <HashRouter>
           <Pages />
