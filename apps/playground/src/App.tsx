@@ -2,7 +2,7 @@ import { HashRouter, Navigate, useLocation, useNavigate } from "react-router-dom
 import { RegistryRoutes } from "@moyarich/moyaforge/registry-routes";
 import { DocumentationLink } from "@moyarich/moyaforge/headless";
 import { MDXProvider } from "@mdx-js/react";
-import type { CSSProperties } from "react";
+import { useCallback, useState, type CSSProperties } from "react";
 import { routes, headings } from "virtual:moyaforge-mdx/metadata";
 import { DocOutline, DocOutlineShell } from "./components/ui/DocOutline/index.js";
 import { DocumentationSite } from "./components/ui/Layout/DocumentationSite/index.js";
@@ -50,14 +50,23 @@ function ExampleResults({ state }: PreviewExecutionOutputProps<string[]>) {
   );
 }
 
-function PreviewCodeEditor(props: PreviewCodeEditorProps) {
-  // Fit the initial source without making every short example occupy a tall frame.
-  // Long programs retain Monaco's native scrolling instead of filling the page.
-  const lines = props.files.reduce(
+function measureExampleEditor(files: PreviewCodeEditorProps["files"]) {
+  const lines = files.reduce(
     (max, file) => Math.max(max, file.value.split(/\r\n|\r|\n/).length),
     0,
   );
-  const editorHeight = Math.min(780, Math.max(260, lines * 21 + 90));
+  // Match Monaco's default line height with space for the file tabs.
+  // Keep large files scrollable rather than rendering an unbounded editor.
+  return Math.min(780, Math.max(260, lines * 21 + 90));
+}
+
+function PreviewCodeEditor(props: PreviewCodeEditorProps) {
+  const [editorHeight, setEditorHeight] = useState(() =>
+    measureExampleEditor(props.files),
+  );
+  const onFilesChange = useCallback((files: PreviewCodeEditorProps["files"]) => {
+    setEditorHeight(measureExampleEditor(files));
+  }, []);
 
   return (
     <div
@@ -76,6 +85,7 @@ function PreviewCodeEditor(props: PreviewCodeEditorProps) {
         outputLabel="Results"
         autoRun
         resizable={false}
+        onFilesChange={onFilesChange}
         runSource={async (files, signal) => {
           const file = files.find((item) => !item.readOnly);
           if (!file) throw new Error("No editable example file.");
