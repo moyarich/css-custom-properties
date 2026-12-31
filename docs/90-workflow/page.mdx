@@ -1,0 +1,45 @@
+---
+title: Resolve CSS from a stylesheet
+description: Combine extraction, indexing, overrides, and conservative substitution.
+---
+
+# Resolve CSS from a stylesheet
+
+A static CSS transform may not know which declarations win at runtime. Extract declarations, index only agreeing values, and resolve using explicit overrides. For unresolved expressions, retain the original CSS instead of replacing it with an incorrect guess.
+
+:::preview-code-editor[Build a conservative CSS transform]{showOutput=true direction="vertical"}
+
+```ts filename="workflow.ts"
+import {
+  extractCustomPropertyDeclarations,
+  indexCustomPropertyDeclarations,
+  mergeCustomProperties,
+  resolveCustomProperties,
+} from "@moyarich/css-custom-properties";
+
+const css = `
+:root { --brand: blue; --gap: 8px; }
+.card { --brand: red; }
+`;
+
+const { values, conflicts } = indexCustomPropertyDeclarations(
+  extractCustomPropertyDeclarations(css),
+);
+const known = mergeCustomProperties(values, { "--brand": "royalblue" });
+
+console.log("Conflicts:", conflicts);
+for (const value of [
+  "var(--gap)",
+  "1px solid var(--brand)",
+  "var(--missing, red)",
+]) {
+  const resolved = resolveCustomProperties(value, known, {
+    allowFallbackForMissing: false,
+  });
+  console.log(resolved ?? value);
+}
+```
+
+:::
+
+Only supply an override when the consuming application knows it is appropriate. For runtime CSS, the browser may have inherited values or other declarations that this stylesheet index cannot see.

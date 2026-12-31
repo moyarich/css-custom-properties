@@ -11,32 +11,32 @@ body {
   grid-template-columns: 16rem minmax(0, 1fr);
   min-height: 100vh;
 }
-aside {
+.site > aside {
   padding: 1.5rem;
   border-inline-end: 1px solid #8885;
 }
-nav {
+.site > aside nav {
   display: grid;
   gap: 0.5rem;
   margin-top: 1rem;
 }
-nav a {
+.site > aside nav a {
   padding: 0.4rem 0.7rem;
   border-radius: 0.4rem;
   color: inherit;
   text-decoration: none;
 }
-nav a.active {
+.site > aside nav a.active {
   background: #8882;
   font-weight: 600;
 }
-main {
+.site > main {
   padding: 2rem;
   max-width: 60rem;
   min-width: 0;
 }
-pre,
-output {
+.site > main > pre,
+.demo output {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 1rem;
@@ -70,11 +70,11 @@ output {
   .site {
     grid-template-columns: 1fr;
   }
-  aside {
+  .site > aside {
     border-inline-end: 0;
     border-bottom: 1px solid #8885;
   }
-  main {
+  .site > main {
     padding: 1rem;
   }
 }
