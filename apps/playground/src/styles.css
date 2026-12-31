@@ -234,7 +234,7 @@ body {
   overflow: visible;
 }
 /* Natural-flow documentation results do not need docking controls. */
-.mf-docs-runnable-example .mf-preview-code-editor-dock-bar button[aria-label^="Dock output"] {
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-dock-bar button[aria-label^="Dock output"] {
   display: none;
 }
 .mf-article .mf-preview-code-editor > .mf-preview-toolbar,
