@@ -40,33 +40,45 @@ export function ResolverDemo() {
   }
   return (
     <section className="demo" aria-label="Custom property resolver">
-      <label>
-        Expression
-        <input
-          value={expression}
-          onChange={(event) => setExpression(event.target.value)}
-        />
-      </label>
-      <label>
-        Custom properties
-        <textarea
-          rows={7}
-          value={values}
-          onChange={(event) => setValues(event.target.value)}
-        />
-      </label>
-      <label className="option">
-        <input
-          type="checkbox"
-          checked={allowFallbackForMissing}
-          onChange={(event) => setAllowFallbackForMissing(event.target.checked)}
-        />{" "}
-        Allow missing-property fallbacks
-      </label>
-      <strong>Result</strong>
-      <output aria-live="polite">
-        {error || (result === null ? "Unresolved" : result)}
-      </output>
+      <div className="demo-inputs">
+        <h2>Input</h2>
+        <label>
+          Expression
+          <input
+            value={expression}
+            onChange={(event) => setExpression(event.target.value)}
+          />
+        </label>
+        <label>
+          Custom properties
+          <textarea
+            rows={7}
+            value={values}
+            onChange={(event) => setValues(event.target.value)}
+          />
+        </label>
+        <label className="option">
+          <input
+            type="checkbox"
+            checked={allowFallbackForMissing}
+            onChange={(event) => setAllowFallbackForMissing(event.target.checked)}
+          />{" "}
+          Allow missing-property fallbacks
+        </label>
+      </div>
+      <div className="demo-result">
+        <h2>Result</h2>
+        <span
+          className="demo-status"
+          data-state={error ? "error" : result === null ? "unresolved" : "resolved"}
+        >
+          {error ? "Invalid input" : result === null ? "Unresolved" : "Resolved"}
+        </span>
+        <output aria-live="polite">
+          {error || (result === null ? "Unresolved" : result)}
+        </output>
+        <p>Results update automatically as you edit the inputs.</p>
+      </div>
     </section>
   );
 }
