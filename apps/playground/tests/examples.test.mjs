@@ -47,56 +47,62 @@ test("every registered documentation page has a runnable example with expected o
       }
     }
     assert.deepEqual(results, {
-      "getting-started.ts": [["#2563eb"], ["1px solid #2563eb"]],
-      "playground.ts": [["blue"], [null]],
+      "getting-started.ts": [
+        ["var(--primary) → #2563eb"],
+        ["1px solid var(--primary) → 1px solid #2563eb"],
+      ],
+      "playground.ts": [
+        ["Expression:", "var(--missing, blue)"],
+        ["Fallback enabled:", "blue"],
+        ["Fallback disabled:", "unresolved"],
+      ],
       "resolve.ts": [
-        ["#2563eb"],
-        ["8px solid #2563eb"],
-        ["calc(16px * 2)"],
-        [null],
+        ["button color: #2563eb"],
+        ["button padding: 8px 16px"],
+        ["button border: 1px solid #2563eb"],
+        ["CSS math is preserved:", "calc(16px * 2)"],
+        ["Unknown variable:", "unresolved"],
       ],
       "fallbacks.ts": [
-        ["royalblue"],
-        [null],
-        [null],
-        ["orange"],
-        ["green"],
-        [null],
+        ["Nested fallback: royalblue"],
+        ["Conservative fallback: unresolved"],
+        ["Circular references: unresolved"],
+        ["Cycle with fallback: orange"],
+        ["CSS-wide keyword: green"],
+        ["Depth limit: unresolved"],
       ],
-      "detect.ts": [[true], [false], [true], [false], [false]],
-      "collect.ts": [[{ "--brand": "#2563eb", "--gap": "12px" }]],
+      "detect.ts": [
+        ["Custom property --brand: royalblue"],
+        ["Resolve color: var(--brand)"],
+        ["Resolve border: 1px solid var(--brand)"],
+      ],
+      "collect.ts": [
+        ["Collected design tokens:"],
+        ["  --brand: #2563eb"],
+        ["  --gap: 12px"],
+      ],
       "merge.ts": [
-        [{ "--brand": "skyblue", "--gap": "12px" }],
-        ["12px solid skyblue"],
+        ["Merged theme tokens:"],
+        ["  --brand: skyblue"],
+        ["  --gap: 12px"],
+        ["Component padding:", "12px"],
+        ["Component border:", "1px solid skyblue"],
       ],
       "extract.ts": [
-        [
-          [
-            {
-              name: "--brand",
-              value: "blue",
-              selector: ":root",
-              atRules: [],
-              important: false,
-              offset: 9,
-            },
-            {
-              name: "--gap",
-              value: "16px",
-              selector: ".card",
-              atRules: ["@media (min-width: 600px)"],
-              important: true,
-              offset: 64,
-            },
-          ],
-        ],
+        [":root → --brand: blue"],
+        [".card → --gap: 16px"],
+        ["  Inside: @media (min-width: 600px)"],
       ],
-      "index.ts": [[{ "--gap": "8px" }], [["--brand"]]],
+      "index.ts": [
+        ["Unambiguous values:"],
+        ["  --gap: 8px"],
+        ["Conflicting names:", "--brand"],
+      ],
       "workflow.ts": [
-        ["Conflicts:", ["--brand"]],
-        ["8px"],
-        ["1px solid royalblue"],
-        ["var(--missing, red)"],
+        ["Ambiguous declarations:", "--brand"],
+        ["var(--gap) → 8px"],
+        ["1px solid var(--brand) → 1px solid royalblue"],
+        ["var(--missing, red) → var(--missing, red) (kept unchanged)"],
       ],
     });
   } finally {
