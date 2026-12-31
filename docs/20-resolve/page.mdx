@@ -26,12 +26,13 @@ const buttonStyle = {
   padding: resolveCustomProperties("var(--gap) var(--Gap)", properties),
   border: resolveCustomProperties("1px solid var(--color)", properties),
 };
-console.log("Button style:", buttonStyle);
-console.log(
-  resolveCustomProperties("var(--gap) solid var(--color)", properties),
-);
-console.log(resolveCustomProperties("calc(var(--Gap) * 2)", properties));
-console.log(resolveCustomProperties("var(--unknown)", properties));
+for (const [property, value] of Object.entries(buttonStyle)) {
+  console.log(`button ${property}: ${value ?? "unresolved"}`);
+}
+console.log("CSS math is preserved:",
+  resolveCustomProperties("calc(var(--Gap) * 2)", properties));
+console.log("Unknown variable:",
+  resolveCustomProperties("var(--unknown)", properties) ?? "unresolved");
 ```
 
 :::
