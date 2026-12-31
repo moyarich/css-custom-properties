@@ -192,23 +192,23 @@ body {
   }
 }
 
-/* Runnable API examples need room for both source and console. */
+/* Size runnable examples from their source rather than a fixed frame height.
+   Monaco retains its own scroll area for unusually long programs. */
 .mf-article .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) {
-  --mf-preview-code-editor-workspace-height: 44rem;
+  --mf-preview-code-editor-workspace-height:
+    calc(var(--mf-docs-example-editor-height, 24rem) + 18rem);
   box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: 100%;
+  height: auto;
 }
-.mf-article .mf-preview-code-editor > .mf-preview-toolbar {
-  flex-wrap: wrap;
-  min-inline-size: 0;
-}
+.mf-article .mf-preview-code-editor > .mf-preview-toolbar,
 .mf-article .mf-preview-code-editor .mf-preview-actions {
   flex-wrap: wrap;
   min-inline-size: 0;
 }
-@container docs-article (max-width: 600px) {
-  .mf-article .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) {
-    --mf-preview-code-editor-workspace-height: 48rem;
-  }
+/* The source and output share one vertical workspace. Give source sufficient
+   initial room; both panes retain internal scrolling when resized. */
+.mf-article .mf-preview-code-editor-workspace > .mf-resizable-group-vertical > .mf-resizable-panel:first-child {
+  min-block-size: 0;
 }
