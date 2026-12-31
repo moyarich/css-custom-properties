@@ -31,6 +31,10 @@ console.log(resolveCustomProperties("var(--unknown)", properties));
 
 :::
 
+## Try nested references
+
+<ResolverDemo initialExpression="var(--color)" initialProperties={{ "--brand": "#2563eb", "--color": "var(--brand)" }} />
+
 ## Return value
 
 The result is a string or `null`. If a reference cannot be resolved, the entire expression returns `null`, not a partially substituted string.
