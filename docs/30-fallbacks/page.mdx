@@ -44,4 +44,8 @@ console.log(
 
 :::
 
+## Try a cycle with a fallback
+
+<ResolverDemo initialExpression="var(--a, orange)" initialProperties={{ "--a": "var(--b)", "--b": "var(--a)" }} />
+
 A cycle without a usable fallback returns `null`. CSS-wide keyword values such as `initial` and `inherit` are not substituted as literal values by this resolver; a usable fallback can be selected instead. Conservative mode does not calculate whether the browser would supply a value.
