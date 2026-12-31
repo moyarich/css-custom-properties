@@ -26,9 +26,9 @@ const declarations = {
 
 for (const [property, value] of Object.entries(declarations)) {
   if (isCustomProperty(property)) {
-    console.log("Token:", property, value);
+    console.log(`Custom property ${property}: ${value}`);
   } else if (hasCustomPropertyReference(value)) {
-    console.log("Needs resolution:", property, value);
+    console.log(`Resolve ${property}: ${value}`);
   }
 }
 ```
