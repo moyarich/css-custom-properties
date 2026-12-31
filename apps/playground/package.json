@@ -18,7 +18,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.18.4",
-    "@moyarich/moyaforge-ui": "^0.3.0",
+    "@moyarich/moyaforge-ui": "^0.4.0",
     "@moyarich/moyaforge-monaco": "^0.1.4",
     "@monaco-editor/react": "^4.7.0",
     "monaco-editor": "^0.58.0",
