@@ -26,20 +26,19 @@ const properties = {
   "--keyword": "initial",
 };
 
-console.log(
-  resolveCustomProperties("var(--missing, var(--brand))", properties),
-);
-console.log(
-  resolveCustomProperties("var(--missing, red)", properties, {
-    allowFallbackForMissing: false,
-  }),
-);
-console.log(resolveCustomProperties("var(--a)", properties));
-console.log(resolveCustomProperties("var(--a, orange)", properties));
-console.log(resolveCustomProperties("var(--keyword, green)", properties));
-console.log(
-  resolveCustomProperties("var(--brand)", properties, { maxDepth: 0 }),
-);
+const cases = [
+  ["Nested fallback", "var(--missing, var(--brand))", {}],
+  ["Conservative fallback", "var(--missing, red)", { allowFallbackForMissing: false }],
+  ["Circular references", "var(--a)", {}],
+  ["Cycle with fallback", "var(--a, orange)", {}],
+  ["CSS-wide keyword", "var(--keyword, green)", {}],
+  ["Depth limit", "var(--brand)", { maxDepth: 0 }],
+] as const;
+
+for (const [label, expression, options] of cases) {
+  const result = resolveCustomProperties(expression, properties, options);
+  console.log(`${label}: ${result ?? "unresolved"}`);
+}
 ```
 
 :::
