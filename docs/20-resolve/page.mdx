@@ -21,7 +21,12 @@ const properties = {
   "--Gap": "16px",
 };
 
-console.log(resolveCustomProperties("var(--color)", properties));
+const buttonStyle = {
+  color: resolveCustomProperties("var(--color)", properties),
+  padding: resolveCustomProperties("var(--gap) var(--Gap)", properties),
+  border: resolveCustomProperties("1px solid var(--color)", properties),
+};
+console.log("Button style:", buttonStyle);
 console.log(
   resolveCustomProperties("var(--gap) solid var(--color)", properties),
 );
@@ -30,10 +35,6 @@ console.log(resolveCustomProperties("var(--unknown)", properties));
 ```
 
 :::
-
-## Try nested references
-
-<ResolverDemo initialExpression="var(--color)" initialProperties={{ "--brand": "#2563eb", "--color": "var(--brand)" }} />
 
 ## Return value
 
