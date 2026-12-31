@@ -2,16 +2,30 @@ import { HashRouter, Navigate, useLocation, useNavigate } from "react-router-dom
 import { RegistryRoutes } from "@moyarich/moyaforge/registry-routes";
 import { DocumentationLink } from "@moyarich/moyaforge/headless";
 import { MDXProvider } from "@mdx-js/react";
-import { routes } from "virtual:moyaforge-mdx/metadata";
+import { routes, headings } from "virtual:moyaforge-mdx/metadata";
+import { DocOutline, DocOutlineShell } from "@moyarich/moyaforge-ui/components/DocOutline";
 import { DocumentationSite } from "@moyarich/moyaforge-ui/components/Layout/DocumentationSite";
 import { PreviewCodeEditor } from "@moyarich/moyaforge-ui/components/PreviewCodeEditor";
 import { RuntimeProvider } from "@moyarich/moyaforge-ui/components/RuntimeProvider";
 import { exampleRuntime } from "./exampleRuntime";
 import { ResolverDemo } from "./ResolverDemo";
 
+async function searchPages(query: string) {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return routes
+    .filter((page) => {
+      const text = [page.title, page.path, JSON.stringify(headings[`${page.source}/${page.file}`] ?? [])].join(" ").toLowerCase();
+      return terms.every((term) => text.includes(term));
+    })
+    .map((page) => ({ path: page.path, label: page.title }));
+}
+
 function Pages() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const page = routes.find((route) => route.path === pathname);
+  const pageHeadings = page ? headings[`${page.source}/${page.file}`] ?? [] : [];
   if (pathname === "/") return <Navigate to="/docs" replace />;
   return (
     <DocumentationSite
@@ -23,7 +37,25 @@ function Pages() {
       }))}
       currentPath={pathname}
       onNavigate={navigate}
-      outline={null}
+      onSearch={searchPages}
+      outline={
+        pageHeadings.length ? (
+          <DocOutlineShell>
+            <DocOutline
+              key={pathname}
+              headings={pageHeadings}
+              renderLink={(item, active) => (
+                <a
+                  href={`#${pathname}#${encodeURIComponent(item.id)}`}
+                  aria-current={active ? "location" : undefined}
+                >
+                  {item.label}
+                </a>
+              )}
+            />
+          </DocOutlineShell>
+        ) : null
+      }
     >
       <RegistryRoutes
         fallback={<p>Loading documentation…</p>}
