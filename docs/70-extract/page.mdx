@@ -35,3 +35,9 @@ console.log(declarations);
 :::
 
 Invalid CSS throws a PostCSS syntax error. Declarations inside keyframes and descriptors inside `@property` are excluded. The extractor records conditions and selectors but does not evaluate them.
+
+## Interactive example
+
+Edit the input to see the result update automatically.
+
+<PropertyDemo operation="extract" initialInput={":root { --brand: blue; }\n@media (min-width: 600px) {\n  .card { --gap: 16px !important; }\n}"} />
