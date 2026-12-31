@@ -8,6 +8,7 @@ import { DocumentationSite } from "@moyarich/moyaforge-ui/components/Layout/Docu
 import { PreviewCodeEditor } from "@moyarich/moyaforge-ui/components/PreviewCodeEditor";
 import { RuntimeProvider } from "@moyarich/moyaforge-ui/components/RuntimeProvider";
 import { exampleRuntime } from "./exampleRuntime";
+import { PropertyDemo } from "./PropertyDemo";
 import { ResolverDemo } from "./ResolverDemo";
 
 async function searchPages(query: string) {
@@ -69,7 +70,7 @@ export function App() {
   return (
     <RuntimeProvider runtimes={[exampleRuntime]}>
       <MDXProvider
-        components={{ a: DocumentationLink, ResolverDemo, PreviewCodeEditor }}
+        components={{ a: DocumentationLink, ResolverDemo, PropertyDemo, PreviewCodeEditor }}
       >
         <HashRouter>
           <Pages />
