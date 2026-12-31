@@ -21,7 +21,7 @@ If installing from GitHub Packages, configure the scope and authentication in yo
 
 Pass a CSS value and a map of custom property names to string values. The function returns the substituted string or `null` when it cannot resolve a reference.
 
-Edit the code and select **Run** (or press Ctrl+Enter / Cmd+Enter) to try it. The console displays the results; use the workspace controls to resize or expand the editor.
+The example runs when the page opens. Edit the code and select **Run** (or press Ctrl+Enter / Cmd+Enter) to execute your changes. The labeled output shows the CSS value before and after substitution.
 
 :::preview-code-editor[Resolve a theme color]{showOutput=true direction="vertical"}
 
@@ -33,8 +33,10 @@ const theme = {
   "--primary": "var(--brand)",
 };
 
-console.log(resolveCustomProperties("var(--primary)", theme));
-console.log(resolveCustomProperties("1px solid var(--primary)", theme));
+for (const cssValue of ["var(--primary)", "1px solid var(--primary)"]) {
+  const result = resolveCustomProperties(cssValue, theme);
+  console.log(`${cssValue} → ${result ?? "unresolved"}`);
+}
 ```
 
 :::
