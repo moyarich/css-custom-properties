@@ -28,8 +28,11 @@ const css = `
 const index = indexCustomPropertyDeclarations(
   extractCustomPropertyDeclarations(css),
 );
-console.log(index.values);
-console.log(index.conflicts);
+console.log("Unambiguous values:");
+for (const [name, value] of Object.entries(index.values)) {
+  console.log(`  ${name}: ${value}`);
+}
+console.log("Conflicting names:", index.conflicts.join(", ") || "none");
 ```
 
 :::
