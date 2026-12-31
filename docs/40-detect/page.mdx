@@ -17,11 +17,20 @@ import {
   hasCustomPropertyReference,
 } from "@moyarich/css-custom-properties";
 
-console.log(isCustomProperty("--brand"));
-console.log(isCustomProperty(" color "));
-console.log(hasCustomPropertyReference("1px solid var(--brand)"));
-console.log(hasCustomPropertyReference('"var(--brand)"'));
-console.log(hasCustomPropertyReference("red /* var(--brand) */"));
+const declarations = {
+  "--brand": "royalblue",
+  color: "var(--brand)",
+  padding: "8px",
+  border: "1px solid var(--brand)",
+};
+
+for (const [property, value] of Object.entries(declarations)) {
+  if (isCustomProperty(property)) {
+    console.log(`Custom property ${property}: ${value}`);
+  } else if (hasCustomPropertyReference(value)) {
+    console.log(`Resolve ${property}: ${value}`);
+  }
+}
 ```
 
 :::

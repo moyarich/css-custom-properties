@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { RuntimeProvider } from "@moyarich/moyaforge-ui/components/RuntimeProvider";
+import type { RuntimeProvider } from "./components/ui/RuntimeProvider/index.js";
 import { getQuickJS } from "quickjs-emscripten";
 import { transform } from "sucrase";
 import librarySource from "virtual:css-custom-properties-example-module";

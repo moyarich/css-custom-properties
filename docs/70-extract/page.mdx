@@ -29,7 +29,10 @@ const css = `
 `;
 
 const declarations = extractCustomPropertyDeclarations(css);
-console.log(declarations);
+for (const { name, value, selector, atRules } of declarations) {
+  console.log(`${selector ?? "(no selector)"} → ${name}: ${value}`);
+  if (atRules.length) console.log(`  Inside: ${atRules.join(", ")}`);
+}
 ```
 
 :::

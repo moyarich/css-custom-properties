@@ -21,7 +21,11 @@ const declarations = {
   padding: "var(--gap)",
 };
 
-console.log(collectCustomProperties(declarations));
+const tokens = collectCustomProperties(declarations);
+console.log("Collected design tokens:");
+for (const [name, value] of Object.entries(tokens)) {
+  console.log(`  ${name}: ${value}`);
+}
 ```
 
 :::

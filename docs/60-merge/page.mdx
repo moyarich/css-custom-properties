@@ -28,10 +28,12 @@ const properties = mergeCustomProperties(
   component,
 );
 
-console.log(properties);
-console.log(
-  resolveCustomProperties("var(--gap) solid var(--brand)", properties),
-);
+console.log("Merged theme tokens:");
+for (const [name, value] of Object.entries(properties)) {
+  console.log(`  ${name}: ${value}`);
+}
+console.log("Component padding:", resolveCustomProperties("var(--gap)", properties));
+console.log("Component border:", resolveCustomProperties("1px solid var(--brand)", properties));
 ```
 
 :::

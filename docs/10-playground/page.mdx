@@ -26,12 +26,11 @@ import { resolveCustomProperties } from "@moyarich/css-custom-properties";
 const expression = "var(--missing, blue)";
 const properties = { "--brand": "#2563eb" };
 
-console.log(resolveCustomProperties(expression, properties));
-console.log(
-  resolveCustomProperties(expression, properties, {
-    allowFallbackForMissing: false,
-  }),
-);
+console.log("Expression:", expression);
+console.log("Fallback enabled:", resolveCustomProperties(expression, properties));
+console.log("Fallback disabled:", resolveCustomProperties(expression, properties, {
+  allowFallbackForMissing: false,
+}) ?? "unresolved");
 ```
 
 :::
