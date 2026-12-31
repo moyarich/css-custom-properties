@@ -27,3 +27,9 @@ console.log(collectCustomProperties(declarations));
 :::
 
 The input is not modified. Collection does not resolve references; it only builds the map.
+
+## Interactive example
+
+Edit the input to see the result update automatically.
+
+<PropertyDemo operation="collect" initialInput={"{\n  \"color\": \"var(--brand)\",\n  \" --brand \": \" #2563eb \",\n  \"--gap\": \" 12px \"\n}"} />
