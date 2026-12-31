@@ -192,15 +192,50 @@ body {
   }
 }
 
-/* Size runnable examples from their source rather than a fixed frame height.
-   Monaco retains its own scroll area for unusually long programs. */
-.mf-article .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) {
-  --mf-preview-code-editor-workspace-height:
-    calc(var(--mf-docs-example-editor-height, 24rem) + 18rem);
+/* Documentation examples use natural-flow results instead of a percentage-height
+   console dock. Monaco still needs a measured source height, which App provides. */
+.mf-docs-runnable-example {
+  min-width: 0;
+}
+.mf-article .mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) {
   box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: 100%;
   height: auto;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-live {
+  display: block;
+  block-size: auto;
+  overflow: visible;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-live > .mf-resizable-group-vertical {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-live > .mf-resizable-group-vertical > .mf-resizable-panel {
+  flex: none !important;
+  flex-basis: auto !important;
+  min-height: 0;
+  overflow: visible;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-live > .mf-resizable-group-vertical > .mf-resizable-panel:first-child {
+  block-size: var(--mf-docs-example-editor-height, 24rem);
+  overflow: hidden;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-live > .mf-resizable-group-vertical > .mf-resizable-handle {
+  display: none;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-dock,
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-dock-shell {
+  block-size: auto;
+}
+.mf-docs-runnable-example .mf-preview-code-editor:not(.mf-preview-code-editor-expanded) .mf-preview-code-editor-dock-shell > .mf-editor-content {
+  overflow: visible;
+}
+/* Natural-flow documentation results do not need docking controls. */
+.mf-docs-runnable-example .mf-preview-code-editor-dock-bar button[aria-label^="Dock output"] {
+  display: none;
 }
 .mf-article .mf-preview-code-editor > .mf-preview-toolbar,
 .mf-article .mf-preview-code-editor .mf-preview-actions {
