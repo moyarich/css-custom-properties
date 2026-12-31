@@ -12,29 +12,35 @@
     "ui:install": "moyaforge add documentation-site doc-outline preview-code-editor runtime-provider --path src/components/ui"
   },
   "dependencies": {
+    "@mdx-js/react": "^3.1.1",
+    "@monaco-editor/react": "^4.7.0",
+    "@moyarich/console": "^0.3.1",
+    "@moyarich/console-addon-data-export": "^0.3.0",
+    "@moyarich/console-addon-filtering": "^0.3.1",
+    "@moyarich/console-addon-search": "^0.3.1",
     "@moyarich/css-custom-properties": "*",
     "@moyarich/moyaforge": "^0.1.1",
     "@moyarich/moyaforge-mdx": "^0.1.4",
-    "@mdx-js/react": "^3.1.1",
+    "@moyarich/moyaforge-monaco": "^0.2.0",
+    "@types/is-hotkey": "^0.1.10",
+    "is-hotkey": "^0.2.1",
+    "lucide-react": "^1.98.0",
+    "monaco-editor": "^0.58.0",
+    "quickjs-emscripten": "^0.31.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.18.4",
-    "@moyarich/moyaforge-ui": "^0.4.0",
-    "@moyarich/moyaforge-monaco": "^0.2.0",
-    "@monaco-editor/react": "^4.7.0",
-    "monaco-editor": "^0.58.0",
-    "quickjs-emscripten": "^0.31.0",
+    "shiki": "^4.8.3",
     "sucrase": "^3.35.1"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",
-    "@vitejs/plugin-react": "^6.1.2",
     "@types/node": "^24.3.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "typescript": "^5.9.2",
-    "vite": "^8.3.4",
+    "@vitejs/plugin-react": "^6.1.2",
     "esbuild": "^0.27.0",
-    "@moyarich/moyaforge-cli": "^0.3.4"
+    "typescript": "^5.9.2",
+    "vite": "^8.3.4"
   }
 }

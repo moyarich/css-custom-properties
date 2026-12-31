@@ -7,7 +7,7 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run build:lib && npm run dev --workspace @moyarich/css-custom-properties-playground",
+    "dev": "npm run build:lib && npm run dev --workspace @moyarich/css-custom-properties-playground --",
     "build:lib": "npm run build --workspace @moyarich/css-custom-properties",
     "build:playground": "npm run build:lib && npm run build --workspace @moyarich/css-custom-properties-playground",
     "build": "npm run build:playground",
