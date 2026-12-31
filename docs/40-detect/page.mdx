@@ -25,3 +25,9 @@ console.log(hasCustomPropertyReference("red /* var(--brand) */"));
 ```
 
 :::
+
+## Interactive example
+
+Enter one property name or CSS value per line to inspect both detection functions.
+
+<PropertyDemo operation="detect" initialInput={"--brand\n color \n1px solid var(--brand)\n\"var(--brand)\"\nred /* var(--brand) */"} />
